@@ -64,12 +64,59 @@ hist(lab6_data$slope)
 hist(lab6_data$elevation)
 ```
 
-{Your assessment of the variables' normality goes here.} IMPERVIOUS_PCT IS NOT NORMALLY DISTRIBUTED
+The Land Surface Temperature and NDVI are normally distributed, but all the other variables (Impervious Percentage, Tree cover, precipitation, slope, and elevation) were not.
 
 **Question 2** _Use tmap to map these same variables using "fisher" as the classification method/style. For an extra challenge, use `tmap_arrange` to plot all maps in a single figure._
 
 ```{r}
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "lst_c",
+    style = "fisher",
+    col_alpha = 0
+  )
 
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "ndvi",
+    style = "fisher",
+    col_alpha = 0
+  )
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "impervious_pct",
+    style = "fisher",
+    col_alpha = 0
+  )
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "tree_cover_pct",
+    style = "fisher",
+    col_alpha = 0
+  )
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "prism_ppt_mm",
+    style = "fisher",
+    col_alpha = 0
+  )
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "slope",
+    style = "fisher",
+    col_alpha = 0
+  )
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "elevation",
+    style = "fisher",
+    col_alpha = 0
+  )
 ```
 
 
@@ -80,7 +127,7 @@ hist(lab6_data$elevation)
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
 ```{r}
-
+#Code goes here
 ```
 
 {Discussion here}
