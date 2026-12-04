@@ -127,7 +127,23 @@ tm_shape(lab6_data) +
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
 ```{r}
-#Code goes here
+model_ndvi<-lm(lst_c~ndvi,data=lab6_data)
+summary(model_ndvi)
+
+model_impervious_pct<-lm(lst_c~impervious_pct,data=lab6_data)
+summary(model_impervious_pct)
+
+model_tree_cover_pct<-lm(lst_c~tree_cover_pct,data=lab6_data)
+summary(model_tree_cover_pct)
+
+model_prism_ppt_mm<-lm(lst_c~prism_ppt_mm,data=lab6_data)
+summary(model_prism_ppt_mm)
+
+model_slope<-lm(lst_c~slope,data=lab6_data)
+summary(model_slope)
+
+model_elevation<-lm(lst_c~elevation,data=lab6_data)
+summary(model_elevation)
 ```
 
 {Discussion here}
@@ -135,7 +151,8 @@ tm_shape(lab6_data) +
 **Question 5** _Create a multivariate regression model with the variables of interest, choosing EITHER NDVI or tree cover (but not both), since both measure vegetation. You may also choose to leave out any variables that were insignificant in Q4. Use the univariate models as your guide. Print the summary of the model._
 
 ```{r}
-#Code goes here
+model_all_Q5<-lm(lst_c~ndvi+impervious_pct+prism_ppt_mm+slope+elevation,data=lab6_data)
+summary(model_all_Q5)
 ```
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
@@ -145,7 +162,14 @@ tm_shape(lab6_data) +
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
 ```{r}
-#Code goes here
+lab6_data$residuals<-residuals(model_all_Q5) 
+hist(lab6_data$residuals)
+
+
+tm_shape(lab6_data) +
+  tm_polygons(
+    fill = "residuals",
+    col_alpha = 0)
 ```
 
 {Summary goes here}
@@ -153,7 +177,11 @@ tm_shape(lab6_data) +
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
 ```{r}
-#Code goes here
+library(car)
+vif(model_all_Q5)
+
+library(lmtest)
+bptest(model_all_Q5)
 ```
 
 {Interpretation goes here}
