@@ -184,7 +184,7 @@ tm_shape(lab6_data) +
     fill = "residuals")
 ```
 
-The residuals are normally distributed around 0 which is good for the model. One pattern I see is in a lot of the large cities in California, Oregon, and Washington, the slightly positive residuals are usually in developed areas (except for San Fransisco, wherre the residuals there are mostly negative), while areas with negative residuals generally are more open areas, crop areas, or forests.
+The residuals are normally distributed around 0 which is good for the model. One pattern I see is in a lot of the large cities in California, Oregon, and Washington, the slightly positive residuals are usually in developed areas (except for San Francisco, where the residuals there are mostly negative), while areas with negative residuals generally are more open areas, crop areas, or forests. This makes sense for cities, as there is often an urban heat island effect that increases temperatures.
 
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
