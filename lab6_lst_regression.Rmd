@@ -27,7 +27,7 @@ This lab focuses on regression techniques. You'll be analyzing the association o
 Let's import the dataset.
 
 ```{r}
-lab6_data<-st_read("geog4300_lab6/data/lab6_gee_lstdata.gpkg") 
+lab6_data<-st_read(r"(C:\Users\wbm11\OneDrive\Documents\GitHub\William_Burgett-Merkel_GEOG6300_Lab6\geog4300_lab6\data\lab6_gee_lstdata.gpkg)") 
 ```
 
 The variables in the dataset are:
@@ -205,7 +205,7 @@ The model was statistically significant as the p-value was below 0.05, with it f
 
 **Disclosure of assistance:** _Besides class materials, what other sources of assistance did you use while completing this lab? These can include input from classmates, relevant material identified through web searches (e.g., Stack Overflow), or assistance from ChatGPT or other AI tools. How did these sources support your own learning in completing this lab?_
 
-I received very little help from anything outside the class materials. The main thing was getting help with the col_alpha=0 from a classmate so the colors were more visible and not dense gray lines in cities.I did use Google AI briefly to convert numbers back and forth from scientific notation, which helped contextualize the magnitude. Otherwise everything else I did was from class material.
+I received very little help from anything outside the class materials. The main thing was getting help with the col_alpha=0 from a classmate so the colors were more visible and not dense gray lines in cities.I did use Google AI briefly to convert numbers back and forth from scientific notation, which helped contextualize the magnitude. I also used AI to help with knitting/rendering the code as I was getting an error loading it. Otherwise everything else I did was from class material.
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
