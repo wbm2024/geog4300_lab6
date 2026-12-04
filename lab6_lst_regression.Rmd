@@ -165,7 +165,7 @@ model_all_Q5<-lm(lst_c~ndvi+impervious_pct+prism_ppt_mm+slope+elevation,data=lab
 summary(model_all_Q5)
 
 library(sjPlot)
-tab_model(model_all_Q5,model_ndvi, model_impervious_pct,model_prism_ppt_mm,model_slope,model_elevation)
+tab_model(model_all_Q5,model_ndvi,model_impervious_pct,model_prism_ppt_mm,model_slope,model_elevation)
 ```
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
@@ -200,16 +200,16 @@ There are no issues with multicollinearity in this model. I could tell because w
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
-{Discussion here.}
+The model was statistically significant as the p-value was below 0.05, with it finding that the various variables present in the model accounted for about 61% of the reason why the land surface temperature changed. The multivariate model did not change most of the variables significantly, but the impervious surface percentage direction flipped from the univariate to multivariate model. I think the model does provide meaningful results, as it was found to be statistically significant, all its variables were statistically significant, and it accounts for a majority of the reasoning as to why temperature changed. Considering the LST, NDVI (in my model), and impervious surface percentage are all satellite derived, it could have issues with building heights and therefore shadows which could change temperature outputs in developed areas. Also, since neighboring tracts have can have similar values, you could see some increases in temperature in open areas next to cities.
 
 
 **Disclosure of assistance:** _Besides class materials, what other sources of assistance did you use while completing this lab? These can include input from classmates, relevant material identified through web searches (e.g., Stack Overflow), or assistance from ChatGPT or other AI tools. How did these sources support your own learning in completing this lab?_
 
-{Response here.}
+I received very little help from anything outside the class materials. The main thing was getting help with the col_alpha=0 from a classmate so the colors were more visible and not dense gray lines in cities.I did use Google AI briefly to convert numbers back and forth from scientific notation, which helped contextualize the magnitude. Otherwise everything else I did was from class material.
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
-{Discussion here.}
+The coding part was actually surprisingly easy. I never knew how easy it was to do statistical tests in R which was cool to learn. I do remember earlier this semester you said coding would become the easier part of the lab and that was definitely true with this one. I definitely had a learned the applications of models, and how to interpret them, which I actually used in my thesis results too, which was cool to do.
 
 
 **Challenge question**
