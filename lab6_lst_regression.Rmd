@@ -122,7 +122,7 @@ tm_shape(lab6_data) +
 
 **Question 3** _Based on the maps from question 2, summarise major patterns you see in the spatial distribution of these data from any of your variables of interest. How do they appear to be associated with the LST variable?_
 
-{Your response here.}
+I notice in areas with a high impervious surface percentage, the land surface temperature is usually higher. I also notice areas with higher precipitation values have a higher ndvi and tree cover percentage. Comparing each one to the land surface temperature, the ndvi and tree cover percentage both seem to have an inverse relationship with land surface temperature, where higher vegetation coverage correlates to lower lst values, which makes sense. As previously stated, areas with a lot of impervious surfaces have higher temperatures, which makes sense since cities can be hotter than surrounding areas. Precipitation also has an inverse relationship with surface temperature, where areas with more rain are generally cooler. Areas with a higher slope are also cooler, which is interesting. Lastly, areas with a higher elevation are warmer, which is not what one would expect, though I think that is misleading as, especially in California's eastern region, we are approaching desert like conditions.
 
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
@@ -146,18 +146,31 @@ model_elevation<-lm(lst_c~elevation,data=lab6_data)
 summary(model_elevation)
 ```
 
-{Discussion here}
+NDVI: If the NDVI increases by 1, the temperature falls by 25 degrees Celsius. The direction is negative and there is a decent correlation (R^2 of .4776). The model is statistically significant with a p-value less than 0.05
+
+Impervious Surface Percentage: If the percentage of impervious surface increases by 1%, the temperature increases by 0.053 degrees Celsius. The direction is positive with a very weak correlation (0.048). The model is statistically significant though with a p-value of 2.2e-16.
+
+Tree Cover Percentage: If the percent of tree cover goes up by 1%, then the land surface temperature falls by .38 degrees Celsius (rounding). The direction is negative with the strongest correlation of all the univariate models (0.5869). The model is statistically significant with a p-value of 2.2e-16.
+
+Precipitation (mm): For every millimeter of precipitation, the temperature falls by .15 degrees Celsius. The direction is negative with weak to moderate correlation (R^2 of .30, rounding). The model is statistically significant, with a p-value of 2.2e-16.
+
+Slope: For every degree increase in the slope, the land surface temperature falls by .57 degrees Celsius. The direction is negative with a weaker correlation (R^2 of .13). The model is statistically significant with a p-value fo 2.2e-16.
+
+Elevation(m): For every meter increase in elevation, the temperature increases by 3.035e-3 degrees Celsius. To put that in better terms, for every 1 km up in elevation, the temperature increases by 3.035 degrees Celsius. The direction is positive with a very weak correlation (R^2 of 0.01777), but the model is statistically significant with a p-value of 2.2e-16.
 
 **Question 5** _Create a multivariate regression model with the variables of interest, choosing EITHER NDVI or tree cover (but not both), since both measure vegetation. You may also choose to leave out any variables that were insignificant in Q4. Use the univariate models as your guide. Print the summary of the model._
 
 ```{r}
 model_all_Q5<-lm(lst_c~ndvi+impervious_pct+prism_ppt_mm+slope+elevation,data=lab6_data)
 summary(model_all_Q5)
+
+library(sjPlot)
+tab_model(model_all_Q5,model_ndvi, model_impervious_pct,model_prism_ppt_mm,model_slope,model_elevation)
 ```
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
 
-{Response goes here}
+The multivariate model says that the ndvi, impervious surface percentage, precipitation, slope, and elevation explain about 61% (looking at the R-squared value) of the variation in the land surface temperature. The stars next to the different variables show that every variable is significant on a 99.9% confidence, which is the highest level of significance. In terms of direction, every variable but the impervious surface percentage kept the same direction as their univariate model. Impervious surface percentage did switch from positive to negative, which is interesting. In terms of magnitude, the NDVI (-25 to -24.85), slope (0.57 to -0.42), and elevation (3.04e-3 to 4.2e-3) were around the same magnitude with smaller changes compared to the precipitation (-.15 to -0.036) and impervious surface percentage (0.053 to -0.063). Specifically, the impervious surface magnitude didn't necessarily change, it was a small value either way, but it did shift significantly into a new direction. Even still, all these variables were still statistically significant. Lastly, looking at the F-statistic values, the p-value is less than 0.05 and the F-statistic is large, so the model is statistically significant.
 
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
@@ -184,7 +197,7 @@ library(lmtest)
 bptest(model_all_Q5)
 ```
 
-{Interpretation goes here}
+There are no issues with multicollinearity in this model. I could tell because when i use the vif() function, none of the variables have a vif value above 2.7, which is lower than the 4 or 5 we would need to see to describe a variable of having multicollinearity issues. As for heteroskedasity, the null hypothesis is the data is not heteroskedastic (which means the errors are constant and not random), which we can reject because the p-value of the Breusch-Pagan test is less than 0.05.
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
